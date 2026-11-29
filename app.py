@@ -4,12 +4,18 @@ import mlflow.sklearn
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel
+import os
 
 app = FastAPI(title="API Churn")
 
 # Charger le champion UNE SEULE FOIS, au démarrage
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
-model = mlflow.sklearn.load_model("models:/churn-model@champion")
+# Adresse du serveur MLflow : seulement si la variable existe (utile avec Compose)
+tracking_uri = os.getenv("MLFLOW_TRACKING_URI")
+if tracking_uri:
+    mlflow.set_tracking_uri(tracking_uri)
+
+# Modèle à charger : le dossier "model" par défaut, ou MODEL_URI avec Compose
+model = mlflow.sklearn.load_model(os.getenv("MODEL_URI", "model"))
 
 # Données attendues (validées automatiquement par Pydantic)
 class Client(BaseModel):
