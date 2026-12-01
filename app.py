@@ -28,7 +28,7 @@ class Client(BaseModel):
 # Route /health : vérifier que l'API est en vie
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ko"}
 
 # Route /predict : recevoir un client, renvoyer la prédiction
 @app.post("/predict")
